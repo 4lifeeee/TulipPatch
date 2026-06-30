@@ -6,22 +6,28 @@ import app.revanced.extension.tiktok.settings.Settings;
 
 @SuppressWarnings("unused")
 public class SpoofSimPatch {
+    private static final String EARLY_COUNTRY_ISO = "nl";
+    private static final String EARLY_MCC_MNC = "20404";
+    private static final String EARLY_OPERATOR_NAME = "Vodafone NL";
 
     /**
-     * During app startup native code can be called with no obvious way to set the context.
-     * Cannot check if sim spoofing is enabled or the app will crash since no context is set.
+     * TikTok can request SIM information extremely early, before the
+     * ReVanced extension receives an Android Context.
+     *
+     * In that situation the original patch returns the real SIM data.
+     * This diagnostic version returns Dutch values instead.
      */
-    private static boolean isContextNotSet(String fieldSpoofed) {
-        if (Utils.getContext() != null) {
-            return false;
-        }
-
-        Logger.printException(() -> "Context is not yet set, cannot spoof: " + fieldSpoofed, null);
-        return true;
+    private static boolean isContextNotSet() {
+        return Utils.getContext() == null;
     }
 
     public static String getCountryIso(String value) {
-        if (isContextNotSet("countryIso")) return value;
+        if (isContextNotSet()) {
+            Logger.printDebug(() ->
+                    "Early spoof countryIso from: " + value + " to: " + EARLY_COUNTRY_ISO
+            );
+            return EARLY_COUNTRY_ISO;
+        }
 
         if (Settings.SIM_SPOOF.get()) {
             String iso = Settings.SIM_SPOOF_ISO.get();
@@ -33,23 +39,35 @@ public class SpoofSimPatch {
     }
 
     public static String getOperator(String value) {
-        if (isContextNotSet("MCC-MNC")) return value;
+        if (isContextNotSet()) {
+            Logger.printDebug(() ->
+                    "Early spoof MCC-MNC from: " + value + " to: " + EARLY_MCC_MNC
+            );
+            return EARLY_MCC_MNC;
+        }
 
         if (Settings.SIM_SPOOF.get()) {
-            String mcc_mnc = Settings.SIMSPOOF_MCCMNC.get();
-            Logger.printDebug(() -> "Spoofing sim MCC-MNC from: " + value + " to: " + mcc_mnc);
-            return mcc_mnc;
+            String mccMnc = Settings.SIMSPOOF_MCCMNC.get();
+            Logger.printDebug(() -> "Spoofing SIM MCC-MNC from: " + value + " to: " + mccMnc);
+            return mccMnc;
         }
 
         return value;
     }
 
     public static String getOperatorName(String value) {
-        if (isContextNotSet("operatorName")) return value;
+        if (isContextNotSet()) {
+            Logger.printDebug(() ->
+                    "Early spoof operatorName from: " + value + " to: " + EARLY_OPERATOR_NAME
+            );
+            return EARLY_OPERATOR_NAME;
+        }
 
         if (Settings.SIM_SPOOF.get()) {
             String operator = Settings.SIMSPOOF_OP_NAME.get();
-            Logger.printDebug(() -> "Spoofing sim operatorName from: " + value + " to: " + operator);
+            Logger.printDebug(() ->
+                    "Spoofing SIM operatorName from: " + value + " to: " + operator
+            );
             return operator;
         }
 
