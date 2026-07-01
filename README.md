@@ -1,105 +1,82 @@
-<p align="center">
-  <picture>
-    <source
-      width="256px"
-      media="(prefers-color-scheme: dark)"
-      srcset="assets/revanced-headline/revanced-headline-vertical-dark.svg"
-    >
-    <img 
-      width="256px"
-      src="assets/revanced-headline/revanced-headline-vertical-light.svg"
-    >
-  </picture>
-  <br>
-  <a href="https://revanced.app/">
-     <picture>
-         <source height="24px" media="(prefers-color-scheme: dark)" srcset="assets/revanced-logo/revanced-logo.svg" />
-         <img height="24px" src="assets/revanced-logo/revanced-logo.svg" />
-     </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="https://github.com/ReVanced">
-       <picture>
-           <source height="24px" media="(prefers-color-scheme: dark)" srcset="https://i.ibb.co/dMMmCrW/Git-Hub-Mark.png" />
-           <img height="24px" src="https://i.ibb.co/9wV3HGF/Git-Hub-Mark-Light.png" />
-       </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="http://revanced.app/discord">
-       <picture>
-           <source height="24px" media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/13122796/178032563-d4e084b7-244e-4358-af50-26bde6dd4996.png" />
-           <img height="24px" src="https://user-images.githubusercontent.com/13122796/178032563-d4e084b7-244e-4358-af50-26bde6dd4996.png" />
-       </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="https://reddit.com/r/revancedapp">
-       <picture>
-           <source height="24px" media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/13122796/178032351-9d9d5619-8ef7-470a-9eec-2744ece54553.png" />
-           <img height="24px" src="https://user-images.githubusercontent.com/13122796/178032351-9d9d5619-8ef7-470a-9eec-2744ece54553.png" />
-       </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="https://t.me/app_revanced">
-      <picture>
-         <source height="24px" media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/13122796/178032213-faf25ab8-0bc3-4a94-a730-b524c96df124.png" />
-         <img height="24px" src="https://user-images.githubusercontent.com/13122796/178032213-faf25ab8-0bc3-4a94-a730-b524c96df124.png" />
-      </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="https://x.com/revancedapp">
-      <picture>
-         <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/93124920/270180600-7c1b38bf-889b-4d68-bd5e-b9d86f91421a.png">
-         <img height="24px" src="https://user-images.githubusercontent.com/93124920/270108715-d80743fa-b330-4809-b1e6-79fbdc60d09c.png" />
-      </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="https://www.youtube.com/@ReVanced">
-      <picture>
-         <source height="24px" media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/13122796/178032714-c51c7492-0666-44ac-99c2-f003a695ab50.png" />
-         <img height="24px" src="https://user-images.githubusercontent.com/13122796/178032714-c51c7492-0666-44ac-99c2-f003a695ab50.png" />
-     </picture>
-   </a>
-   <br>
-   <br>
-   Continuing the legacy of Vanced
-</p>
+# TulipPatch 🌷
 
-# 🧩 ReVanced Patches
+TulipPatch — модифицированный ReVanced-патч для TikTok, который жёстко подменяет данные SIM-карты и мобильного оператора.
 
-![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/ReVanced/revanced-patches/release.yml)
-![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)
+Цель проекта — вернуть актуальную ленту TikTok, новые видео и LIVE на устройствах с российской SIM без обязательного использования VPN.
 
-This repository contains a collection of ReVanced Patches.
+## Что делает патч
 
-## ❓ About
+TikTok всегда получает следующие значения:
 
-Patches are small modifications to Android apps that allow you to change the behavior of or add new features,
-block ads, customize the appearance, and much more.
+- страна SIM и мобильной сети: `nl`
+- MCC/MNC: `20404`
+- оператор: `Vodafone NL`
 
-## 💪 Features
+Подмена работает постоянно и не зависит от настроек приложения или момента запуска TikTok.
 
-Some of the features the patches provide are:
+## Проверено
 
-* 🚫 **Block ads**: Say goodbye to ads
-* ⭐ **Customize your app**: Personalize the appearance of apps with various layouts and themes
-* 🪄 **Add new features**: Extend the functionality of apps with lots of new features
-* ⚙️ **Miscellaneous and general purpose**: Rename packages, enable debugging, disable screen capture restrictions,
-  export activities, etc.
-* ✨ **And much more!**
+Рабочая конфигурация:
 
-For a complete list of all available patches, visit [revanced.app/patches](https://revanced.app/patches).
+- TikTok `36.5.4`
+- Samsung Galaxy S23
+- Android 16
+- физическая российская SIM
+- свежие видео и LIVE работают без VPN
 
-## 🚀 How to get started
+Проект пока находится в стадии alpha. Работа на других устройствах и версиях TikTok не гарантируется.
 
-You can use [ReVanced CLI](https://github.com/ReVanced/revanced-cli) or [ReVanced Manager](https://github.com/ReVanced/revanced-manager) to use ReVanced Patches.
+## Установка
 
-## 📚 Everything else
+### Вариант 1 — ReVanced Manager на Android
 
-### 📙 Contributing
+Теоретически `.rvp` можно применить прямо на телефоне через ReVanced Manager, если используемая версия Manager поддерживает импорт внешних patch bundle.
 
-Thank you for considering contributing to ReVanced Patches. You can find the contribution guidelines [here](CONTRIBUTING.md).
+Важно: TikTok `36.5.4` содержит проблемный ресурс, из-за которого стандартная пересборка APK может завершиться ошибкой. Поэтому способ через Manager пока не подтверждён как рабочий для этой версии TikTok.
 
-### 🛠️ Building
+### Вариант 2 — ReVanced CLI на компьютере
 
-To build ReVanced Patches, you can follow the [ReVanced documentation](https://github.com/ReVanced/revanced-documentation).
+1. Скачайте `.rvp` из раздела Releases.
+2. Получите оригинальный APK совместимой версии TikTok самостоятельно.
+3. Примените патч `SIM spoof` через ReVanced CLI.
+4. Установите полученный APK на устройство.
 
-## 📜 License
+Пример команды:
 
-ReVanced Patches is licensed under the GPLv3 license. Please see the [license file](LICENSE) for more information.
-[tl;dr](https://www.tldrlegal.com/license/gnu-general-public-license-v3-gpl-3) you may copy, distribute and modify ReVanced Patches as long as you track changes/dates in source files.
-Any modifications to ReVanced Patches must also be made available under the GPL,
-along with build & install instructions.
+    java -jar revanced-cli.jar patch       -p tulip-patches-v0.1.0-alpha.rvp       -b       --exclusive       -e "SIM spoof"       -o tiktok-tulip.apk       tiktok.apk
+
+## Важный нюанс для TikTok 36.5.4
+
+Стандартная пересборка ресурсов может завершиться ошибкой из-за файла `bs6.png`.
+
+Рабочая тестовая сборка была получена следующим способом:
+
+1. Патч применяется до этапа компиляции ресурсов.
+2. Из временной папки берутся пропатченные `classes*.dex`.
+3. Эти DEX-файлы переносятся в оригинальный APK.
+4. Ресурсы оригинального APK не пересобираются.
+5. APK заново выравнивается и подписывается.
+
+Это позволяет сохранить оригинальный интерфейс TikTok и избежать повреждения ресурсов.
+
+## Важно
+
+Репозиторий и Releases не содержат:
+
+- оригинальный APK TikTok
+- готовый модифицированный APK
+- ключи подписи
+- пароли
+- пользовательские данные
+
+Пользователь самостоятельно получает оригинальный APK и собирает модифицированную версию.
+
+## Статус
+
+Текущий релиз: `v0.1.0-alpha`
+
+Первый подтверждённый тест успешно пройден на Samsung Galaxy S23 с Android 16 и российской SIM.
+
+## Лицензия
+
+Проект основан на ReVanced Patches и распространяется по лицензии GPL-3.0.
