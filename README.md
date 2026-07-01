@@ -43,7 +43,15 @@ TikTok всегда получает следующие значения:
 
 Пример команды:
 
-    java -jar revanced-cli.jar patch       -p tulip-patches-v0.1.0-alpha.rvp       -b       --exclusive       -e "SIM spoof"       -o tiktok-tulip.apk       tiktok.apk
+~~~bash
+java -jar revanced-cli.jar patch \
+  -p tulip-patches-v0.1.0-alpha.rvp \
+  -b \
+  --exclusive \
+  -e "SIM spoof" \
+  -o tiktok-tulip.apk \
+  tiktok.apk
+~~~
 
 ## Важный нюанс для TikTok 36.5.4
 
